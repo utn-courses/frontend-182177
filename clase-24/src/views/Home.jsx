@@ -9,7 +9,7 @@ import { infoProductos } from "../data/infoProductos.js"
 
 // Componente de página
 const Home = () => {
-  const [productos, setProductos] = useState(infoProductos)
+  const [productos, setProductos] = useState(JSON.parse(localStorage.getItem("productos")) || infoProductos)
   const [nombre, setNombre] = useState("")
   const [categoria, setCategoria] = useState("")
   const [precio, setPrecio] = useState("")
@@ -28,6 +28,8 @@ const Home = () => {
     const nuevaLista = [nuevoProducto, ...productos]
 
     setProductos(nuevaLista)
+
+    localStorage.setItem("productos", JSON.stringify(nuevaLista))
 
     setNombre("")
     setCategoria("")

@@ -1,10 +1,12 @@
+import { Link } from "react-router-dom"
+
 const Header = () => {
   return <header>
     <nav>
       <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Sobre nosotros</a></li>
-        <li><a href="#">Contacto</a></li>
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/sobre-nosotros">Sobre nosotros</Link></li>
+        <li><Link to="/contacto">Contacto</Link></li>
       </ul>
     </nav>
   </header>
