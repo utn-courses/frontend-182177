@@ -1,0 +1,278 @@
+/* =========================
+   RESET Y CONFIGURACIÓN
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #e5e7eb;
+  background-color: #111827;
+  font-synthesis: none;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #111827;
+}
+
+/* =========================
+   HEADER Y NAVEGACIÓN
+========================= */
+
+header {
+  background-color: #1f2937;
+  padding: 22px 8%;
+  border-bottom: 1px solid #374151;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  list-style: none;
+}
+
+nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #a78bfa;
+}
+
+/* =========================
+   CONTENIDO PRINCIPAL
+========================= */
+
+main {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 60px 30px;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 25px;
+  color: #ffffff;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+
+h3 {
+  font-size: 21px;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   LISTA DE PRODUCTOS
+========================= */
+
+#listaDeProductos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+/* =========================
+   TARJETAS DE PRODUCTOS
+========================= */
+
+.producto-disponible,
+.producto-no-disponible {
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 25px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.producto-disponible:hover,
+.producto-no-disponible:hover {
+  transform: translateY(-5px);
+  border-color: #8b5cf6;
+}
+
+.producto-disponible p,
+.producto-no-disponible p {
+  color: #9ca3af;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.producto-disponible p:last-of-type {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.producto-no-disponible {
+  opacity: 0.65;
+}
+
+.producto-no-disponible p:last-of-type {
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.cont-botones {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  background-color: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #6d28d9;
+  transform: scale(1.03);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-editar {
+  background-color: rgb(212, 212, 64);
+  color: black;
+}
+
+.btn-editar:hover {
+  background-color: rgb(171, 171, 70);
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 550px;
+  margin-bottom: 40px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 15px;
+  background-color: #1f2937;
+  color: #ffffff;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #8b5cf6;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+form button {
+  align-self: flex-start;
+  min-width: 120px;
+}
+
+/* =========================
+   PÁGINA SOBRE NOSOTROS
+========================= */
+
+main p {
+  color: #9ca3af;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 850px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  background-color: #1f2937;
+  border-top: 1px solid #374151;
+  padding: 25px;
+  text-align: center;
+}
+
+footer p {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px 10px;
+  }
+
+  nav ul {
+    gap: 18px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  main {
+    padding: 35px 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  #listaDeProductos {
+    grid-template-columns: 1fr;
+  }
+}
