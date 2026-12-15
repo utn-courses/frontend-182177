@@ -6,6 +6,7 @@ const Home = () => {
   const [incantation, setIncantation] = useState("")
   const [canBeVerbal, setCanBeVerbal] = useState("")
   const [spellToEdit, setSpellToEdit] = useState({})
+  const [search, setSearch] = useState("")
 
   // función nativa para consultar un backend
   const fetchingSpells = async () => {
@@ -26,9 +27,21 @@ const Home = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    const newSpell = { id: crypto.randomUUID(), name, incantation, canBeVerbal }
+    if (!spellToEdit.name) {
+      const newSpell = { id: crypto.randomUUID(), name, incantation, canBeVerbal }
 
-    setSpells([newSpell, ...spells])
+      setSpells([newSpell, ...spells])
+    } else {
+      const editingSpell = {
+        id: spellToEdit.id, name, canBeVerbal, incantation
+      }
+
+      setSpells(spells.map(spell => spell.id === spellToEdit.id ? editingSpell : spell))
+    }
+
+    setName("")
+    setCanBeVerbal("false")
+    setSpellToEdit({})
   }
 
   const handleDelete = (id) => {
@@ -41,6 +54,8 @@ const Home = () => {
     setCanBeVerbal(spell.canBeVerbal)
     setIncantation(spell.incantation)
   }
+
+  const filteredSpells = spells.filter((spell) => spell.name.toLowerCase().includes(search.toLowerCase()))
 
   return <>
     <h1>Harry Potter Spells</h1>
@@ -75,7 +90,7 @@ const Home = () => {
       </label>
 
       {
-        (canBeVerbal === true || spellToEdit.canBeVerbal === true) && (
+        (canBeVerbal === true && spellToEdit.canBeVerbal === true) && (
           <input
             type="text"
             placeholder="Incantation"
@@ -85,26 +100,33 @@ const Home = () => {
         )
       }
 
-      <button>Add</button>
+      <button>{spellToEdit.name ? "Edit" : "Add"}</button>
     </form>
 
     <h1>Spells</h1>
+    <input
+      type="search"
+      placeholder="Search spells..."
+      value={search} onChange={(e) => setSearch(e.target.value)}
+    />
+    <p>Total spells: {filteredSpells.length}</p>
     <section>
       {
-        spells.map((spell) => (
-          <div key={spell.id}>
-            <h2 style={{ color: spell.canBeVerbal ? "green" : "red" }}>
-              {spell.name}
-            </h2>
+        filteredSpells.length > 0 ?
+          filteredSpells.map((spell) => (
+            <div key={spell.id}>
+              <h2 style={{ color: spell.canBeVerbal ? "green" : "red" }}>
+                {spell.name}
+              </h2>
 
-            {spell.incantation && <p><b>Incantation:</b> {spell.incantation}</p>}
+              {spell.incantation && spell.canBeVerbal && <p><b>Incantation:</b> {spell.incantation}</p>}
 
-            <p><b>Can be verbal:</b> {spell.canBeVerbal ? "Yes" : "No"}</p>
+              <p><b>Can be verbal:</b> {spell.canBeVerbal ? "Yes" : "No"}</p>
 
-            <button onClick={() => handleEdit(spell)}>Actualizar</button>
-            <button onClick={() => handleDelete(spell.id)}>Borrar</button>
-          </div>
-        ))
+              <button onClick={() => handleEdit(spell)}>Actualizar</button>
+              <button onClick={() => handleDelete(spell.id)}>Borrar</button>
+            </div>
+          )) : <p>No hay poderes...</p>
       }
     </section>
   </>
