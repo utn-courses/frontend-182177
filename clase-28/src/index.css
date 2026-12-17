@@ -1,10 +1,284 @@
+/* ==============================
+   VARIABLES Y RESET
+============================== */
+
+:root {
+  font-family: 'Segoe UI', sans-serif;
+  color: #f1e9d2;
+  background: #100e19;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --gold: #d6ad60;
+  --gold-light: #f0d79b;
+  --dark: #100e19;
+  --card: #1d1929;
+  --border: #393047;
+  --muted: #aaa2b5;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-input[type="text"],
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #30213f 0%, #100e19 55%);
+}
+
+/* ==============================
+   HEADER Y NAVEGACIÓN
+============================== */
+
+header {
+  background: rgba(16, 14, 25, 0.95);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 8%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 30px;
+  list-style: none;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--gold-light);
+}
+
+nav button {
+  margin: 0;
+}
+
+/* ==============================
+   CONTENIDO GENERAL
+============================== */
+
+#root {
+  min-height: 100vh;
+}
+
+h1 {
+  color: var(--gold-light);
+  font-size: 36px;
+  text-align: center;
+  margin: 45px 0 25px;
+  letter-spacing: 1px;
+}
+
+h2 {
+  color: var(--gold);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+/* ==============================
+   FORMULARIOS
+============================== */
+
+form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  width: min(90%, 520px);
+  margin: 25px auto 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+input:not([type="radio"]) {
+  width: 100%;
+  padding: 13px 15px;
+  background: #100e19;
+  color: #f1e9d2;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  transition: border 0.2s;
+}
+
+input:focus {
+  border-color: var(--gold);
+}
+
+input::placeholder {
+  color: #777080;
+}
+
+form p {
+  margin-bottom: -8px;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+input[type="radio"] {
+  accent-color: var(--gold);
+  width: 17px;
+  height: 17px;
+}
+
+/* ==============================
+   BOTONES
+============================== */
+
 button {
+  background: var(--gold);
+  color: #17121c;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ==============================
+   BUSCADOR
+============================== */
+
+input[type="search"] {
   display: block;
+  width: min(90%, 520px);
+  margin: 20px auto;
+}
+
+/* ==============================
+   LISTADO DE HECHIZOS
+============================== */
+
+section {
+  width: min(90%, 1100px);
+  margin: 30px auto 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+section>div {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+section>div:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+section h2 {
+  font-size: 21px;
+  text-transform: capitalize;
+}
+
+section p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+section b {
+  color: var(--gold-light);
+}
+
+section button {
+  margin: 12px 8px 0 0;
+  padding: 9px 13px;
+}
+
+section button:last-child {
+  background: #8d3f4b;
+  color: white;
+}
+
+section button:last-child:hover {
+  background: #b64d5c;
+}
+
+/* ==============================
+   ABOUT US Y CONTACT
+============================== */
+
+#root>p {
+  text-align: center;
+  max-width: 650px;
+  margin: 15px auto;
+  padding: 0 20px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 12px;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 27px;
+    margin-top: 30px;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  section {
+    grid-template-columns: 1fr;
+  }
 }

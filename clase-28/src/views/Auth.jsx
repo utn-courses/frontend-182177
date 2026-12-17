@@ -10,7 +10,10 @@ const Auth = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    login(email, password)
+    const respuesta = login(email, password)
+    if (!respuesta) {
+      alert("Credenciales invalidas, vuelve a intentarlo...")
+    }
   }
 
   return (

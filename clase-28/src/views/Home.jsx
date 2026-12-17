@@ -63,49 +63,51 @@ const Home = () => {
   return <>
     <h1>Harry Potter Spells</h1>
     {user && <h2>Hi, {user}</h2>}
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-
-      <p>Can be verbal?</p>
-      <label>
+    {
+      user && <form onSubmit={handleSubmit}>
         <input
-          type="radio"
-          name="verbal"
-          checked={canBeVerbal === true}
-          value="true"
-          onChange={() => setCanBeVerbal(true)}
+          type="text"
+          placeholder="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
         />
-        Yes
-      </label>
-      <label>
-        <input
-          type="radio"
-          name="verbal"
-          checked={canBeVerbal === false}
-          value="false"
-          onChange={() => setCanBeVerbal(false)}
-        />
-        No
-      </label>
 
-      {
-        (canBeVerbal === true && spellToEdit.canBeVerbal === true) && (
+        <p>Can be verbal?</p>
+        <label>
           <input
-            type="text"
-            placeholder="Incantation"
-            value={incantation}
-            onChange={(e) => setIncantation(e.target.value)}
+            type="radio"
+            name="verbal"
+            checked={canBeVerbal === true}
+            value="true"
+            onChange={() => setCanBeVerbal(true)}
           />
-        )
-      }
+          Yes
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="verbal"
+            checked={canBeVerbal === false}
+            value="false"
+            onChange={() => setCanBeVerbal(false)}
+          />
+          No
+        </label>
 
-      <button>{spellToEdit.name ? "Edit" : "Add"}</button>
-    </form>
+        {
+          (canBeVerbal === true && spellToEdit.canBeVerbal === true) && (
+            <input
+              type="text"
+              placeholder="Incantation"
+              value={incantation}
+              onChange={(e) => setIncantation(e.target.value)}
+            />
+          )
+        }
+
+        <button>{spellToEdit.name ? "Edit" : "Add"}</button>
+      </form>
+    }
 
     <h1>Spells</h1>
     <input
@@ -127,8 +129,12 @@ const Home = () => {
 
               <p><b>Can be verbal:</b> {spell.canBeVerbal ? "Yes" : "No"}</p>
 
-              <button onClick={() => handleEdit(spell)}>Actualizar</button>
-              <button onClick={() => handleDelete(spell.id)}>Borrar</button>
+              {
+                user && <>
+                  <button onClick={() => handleEdit(spell)}>Actualizar</button>
+                  <button onClick={() => handleDelete(spell.id)}>Borrar</button>
+                </>
+              }
             </div>
           )) : <p>No hay poderes...</p>
       }
